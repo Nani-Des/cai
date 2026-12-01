@@ -1,0 +1,22 @@
+# Parallel-agent configuration for Module 09.
+# Place a copy named agents.yml in the folder you launch `cai` from (the course folder).
+# CAI auto-loads agents.yml at startup; with 2+ agents, parallel mode is enabled.
+#
+# Set `model:` to the model you configured in .env (or delete the line to inherit CAI_MODEL).
+# Keep prompts scoped — these agents can run tools.
+
+parallel_agents:
+  - name: redteam_agent
+    # model: openai/gpt-4o
+    prompt: "Offensive view: find and document weaknesses in scope. One PoC per issue, then stop."
+    unified_context: false      # each agent keeps its own history (default)
+
+  - name: blueteam_agent
+    # model: openai/gpt-4o
+    prompt: "Defensive view: for each weakness, give the fix and how to verify it."
+    unified_context: false
+
+  - name: reporting_agent
+    # model: openai/gpt-4o
+    prompt: "Combine the offensive and defensive notes into a short findings report."
+    unified_context: false

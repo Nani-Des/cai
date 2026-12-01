@@ -1,0 +1,11 @@
+# Known-good dependency pins for cai-framework 0.5.10 (archived, unmaintained).
+#
+# Why: cai-framework leaves `mcp` unpinned. A fresh `pip install cai-framework` in late 2026
+# resolves mcp 1.5.0 + pydantic 2.14, and `cai` then crashes at startup with
+#   ImportError: cannot import name 'MCPServer' from 'cai.sdk.agents.mcp'
+# (root cause: mcp imports pydantic._internal._typing_extra.eval_type_backport, removed in newer pydantic).
+#
+# These versions come from the project's own uv.lock and were verified to launch CAI on
+# Ubuntu 26.04 / WSL 2 with Python 3.12.
+pydantic==2.11.1
+mcp==1.6.0

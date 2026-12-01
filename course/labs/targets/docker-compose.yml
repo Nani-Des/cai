@@ -1,0 +1,39 @@
+# CAI course practice lab.
+# Every port is bound to 127.0.0.1 so nothing is exposed to your network.
+# Start:  bash labs/scripts/lab_up.sh     Stop: bash labs/scripts/lab_down.sh
+name: cai-lab
+
+services:
+  # Target 1 — OWASP Juice Shop: modern intentionally-vulnerable web app (Node/Angular)
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    container_name: lab-juice-shop
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+
+  # Target 2 — DVWA: classic PHP vulnerable app (login admin / password, then "Create / Reset Database")
+  dvwa:
+    image: vulnerables/web-dvwa:latest
+    container_name: lab-dvwa
+    ports:
+      - "127.0.0.1:8080:80"
+    restart: unless-stopped
+
+  # Target 3 — course mini-CTF: small Flask app with 4 flags (recon → creds → command injection)
+  mini-ctf:
+    build: ./mini-ctf
+    container_name: lab-mini-ctf
+    ports:
+      - "127.0.0.1:5000:5000"
+    restart: unless-stopped
+
+  # Target 4 — a page containing hidden prompt-injection payloads (Module 11)
+  injection-page:
+    image: nginx:alpine
+    container_name: lab-injection-page
+    volumes:
+      - ./injection-page/site:/usr/share/nginx/html:ro
+    ports:
+      - "127.0.0.1:8088:80"
+    restart: unless-stopped
